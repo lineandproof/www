@@ -333,4 +333,17 @@
         .catch(() => {});
     }
   }
+
+  // ---- library: copy a lesson's link ----
+  for (const a of $$('[data-copy-link]')) {
+    a.addEventListener('click', (e) => {
+      if (!navigator.clipboard) return;
+      e.preventDefault();
+      const url = location.href.split('#')[0] + a.getAttribute('href');
+      navigator.clipboard.writeText(url).then(() => {
+        const old = a.textContent; a.textContent = lang === 'es' ? 'Enlace copiado' : 'Link copied';
+        setTimeout(() => { a.textContent = old; }, 1800);
+      }).catch(() => { location.hash = a.getAttribute('href'); });
+    });
+  }
 }

@@ -536,3 +536,31 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
 .scr--hero:has(.feed){padding-block-start:calc(var(--hdr-h) + clamp(28px,6svh,84px))}
 .feed{padding-block:var(--sp-3) var(--sp-3)}
 @media (min-width:900px){.scr--hero:has(.feed) .line--hero{margin-block-start:var(--sp-4)}}
+
+/* ---------- why, library, consulting (Dec 10) ---------- */
+.big{font-size:clamp(24px,2.6vw,36px);line-height:1.25;letter-spacing:-.01em;max-width:28ch;margin-block-end:var(--sp-4)}
+.beats{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-4);counter-reset:none}
+@media (min-width:900px){.beats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.beat{padding-block-start:var(--sp-3);border-top:1px solid var(--rule)}
+.beat:last-child{border-top-color:var(--light)}
+.beat__t{font-variant-numeric:tabular-nums;color:var(--light);font-size:14px;letter-spacing:.1em;margin-block-end:var(--sp-2)}
+.beat h3{margin-block-end:var(--sp-2)}
+.beat p{color:var(--text-2)}
+.item.glass{padding:var(--sp-4);border-radius:18px}
+.lib__index{list-style:none;margin:0 0 var(--sp-4);padding:0;display:grid;gap:2px}
+@media (min-width:900px){.lib__index{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--sp-5)}}
+.lib__index a{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule);color:var(--text);text-decoration:none}
+.lib__index a:hover{color:var(--light)}
+.lib__n{font-variant-numeric:tabular-nums;color:var(--text-2);font-size:13px;min-width:2.5ch}
+.lib__list{display:grid;gap:var(--sp-4)}
+.lesson{padding:clamp(24px,4vw,48px);border-radius:22px;scroll-margin-top:calc(var(--hdr-h) + 16px)}
+.lesson__n{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--light);margin-block-end:var(--sp-2)}
+.lesson h2{font-size:clamp(26px,3vw,40px);max-width:24ch}
+.lesson__fact{font-family:var(--f-human);font-style:italic;font-size:clamp(20px,2vw,26px);line-height:1.35;color:var(--text);max-width:52ch;margin-block:var(--sp-3) var(--sp-4);padding-inline-start:var(--sp-3);border-left:var(--line-w) solid var(--light)}
+.lesson__cols{display:grid;gap:var(--sp-4)}
+@media (min-width:900px){.lesson__cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lesson__cols h3{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2);margin-block-end:var(--sp-2)}
+.lesson__help{margin-block-start:var(--sp-4);padding-block-start:var(--sp-3);border-top:1px solid var(--rule);color:var(--text-2)}
+.lesson__help b{color:var(--text);margin-inline-end:6px}
+.lesson__share{margin-block-start:var(--sp-3);font-size:14px}
+.learn{display:block;text-decoration:none;color:var(--text);transition:border-color var(--dur-short) var(--ease-out),transform var(--dur-short) var(--ease-out)}.learn:hover{border-color:var(--edge);transform:translateY(-2px)}.learn__k{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--light);margin-block-end:var(--sp-2)}.learn p:last-child{color:var(--text-2)}
