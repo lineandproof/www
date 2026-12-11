@@ -1,0 +1,17 @@
+/* Line & Proof tokens v1 (Nov 21, 2026). Generated from tokens.json; edit that file, not this one.
+   Dark is the house. Light is paper: set data-theme="light" on <html>. */
+:root,[data-theme="dark"]{--ground:#060709;--raised:#0e1014;--hairline:#262830;--ink:#EDE8DE;--muted:#a09d95;--proof:#f3ddb0;--deep-gold:#7a5a12;}
+[data-theme="light"]{--ground:#EDE8DE;--raised:#e2dccf;--hairline:#cfc8b9;--ink:#0b0c0f;--muted:#55534d;--proof:#0b0c0f;--deep-gold:#7a5a12;}
+:root{--space-1:4px;--space-2:8px;--space-3:16px;--space-4:24px;--space-5:40px;--space-6:64px;--space-7:96px;--radius-0:0;--radius-field:2px;--line-weight:4px;--proof-size:24px;--font-display:"Bricolage Grotesque", system-ui, sans-serif;--font-italic:"Newsreader", Georgia, serif;}
+.number{font-family:var(--font-display);font-size:104px;line-height:1;font-weight:600;letter-spacing:-0.04em;}
+.headline{font-family:var(--font-display);font-size:66px;line-height:1.02;font-weight:600;letter-spacing:-0.03em;}
+.title{font-family:var(--font-display);font-size:40px;line-height:1.08;font-weight:600;letter-spacing:-0.02em;}
+.lead{font-family:var(--font-display);font-size:24px;line-height:1.45;font-weight:400;}
+.body{font-family:var(--font-display);font-size:18px;line-height:1.55;font-weight:400;}
+.label{font-family:var(--font-display);font-size:13px;line-height:1.2;font-weight:500;letter-spacing:0.14em;}
+.human{font-family:var(--font-italic);font-size:66px;line-height:1.02;font-weight:500;letter-spacing:-0.01em;font-style:italic;}
+:root{
+  /* v0.3 names, kept so nothing breaks */
+  --lp-ground:var(--ground);--lp-raised:var(--raised);--lp-light:#f3ddb0;--lp-bone:#EDE8DE;--lp-grey:#a09d95;--lp-ink:#0b0c0f;--lp-dark-grey:#55534d;--lp-deep-gold:var(--deep-gold);
+  --lp-display:var(--font-display);--lp-italic:var(--font-italic);
+}

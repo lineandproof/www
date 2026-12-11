@@ -1,0 +1,4 @@
+# lineandproof.com: built pages only. Source and build live in a private repo.
+[build]
+  publish = "."
+  command = ""

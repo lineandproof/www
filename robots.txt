@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /src/
+Disallow: /audit/
+Sitemap: https://lineandproof.com/sitemap.xml
