@@ -26,6 +26,8 @@
 <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=0c36b229e1">
 <script src="assets/site.js?v=0c36b229e1" defer></script>
+<link rel="stylesheet" href="assets/quiz.css?v=fa3d48e86c">
+<script src="assets/quiz.js?v=fa3d48e86c" defer></script>
 </head>
 <body class="pg-check pg-quiz">
 <a class="skip" href="#main">Skip to content</a>
@@ -44,23 +46,11 @@
  </div>
 </header>
 <main id="main" tabindex="-1">
-<style>
-.quiz{max-width:640px;margin:0 auto;padding:clamp(24px,4vw,40px)}
-.quiz__bar{height:3px;background:var(--edge);margin:0 0 20px}.quiz__bar i{display:block;height:100%;width:0;background:var(--c-lamp,#f3ddb0);transition:width .3s}
-.quiz__meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;opacity:.8;margin:0 0 8px}
-.quiz__back{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:8px 0}
-.quiz__q{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0 0 20px}
-.quiz__opts{display:grid;gap:10px}.quiz__opts .btn{width:100%;justify-content:flex-start;text-align:left;min-height:56px}
-.quiz__opts .btn[aria-pressed="true"]{border-color:var(--text)}
-.quiz__res{display:grid;gap:12px;margin:0 0 24px}.quiz__big{font-size:clamp(40px,8vw,64px);line-height:1;margin:0}
-.quiz__nums{display:flex;gap:24px;flex-wrap:wrap;opacity:.85}
-[data-step][hidden],[data-result][hidden]{display:none}
-@media (prefers-reduced-motion:reduce){.quiz__bar i{transition:none}}
-</style>
+
 <header class="ph"><div class="ph__scene" aria-hidden="true"><img src="assets/scene-still.svg" alt="" width="1600" height="1000" fetchpriority="high" decoding="async"></div><div class="wrap">
 <section class="quiz glass" data-quiz aria-labelledby="quiz-h1">
  <p class="quiz__meta"><span>60-second check</span><span data-steplabel></span></p>
- <h1 id="quiz-h1" class="quiz__q" style="font-size:clamp(28px,5vw,44px)">What is your phone doing <em>after 8pm</em>?</h1>
+ <h1 id="quiz-h1" class="quiz__q quiz__h1">What is your phone doing <em>after 8pm</em>?</h1>
  <p class="lead">Four taps. Then you see what those calls could be worth, with your own numbers, not ours.</p>
  <div class="quiz__bar" aria-hidden="true"><i></i></div>
  <div data-step="0"><h2 class="quiz__q" id="q0">What do you do?</h2><div class="quiz__opts" role="group" aria-labelledby="q0"><button type="button" class="btn btn--line" data-pick="trade" data-val="roofing">Roofing</button><button type="button" class="btn btn--line" data-pick="trade" data-val="hvac">Heating and AC</button><button type="button" class="btn btn--line" data-pick="trade" data-val="plumbing">Plumbing</button><button type="button" class="btn btn--line" data-pick="trade" data-val="electrical">Electrical</button><button type="button" class="btn btn--line" data-pick="trade" data-val="handyman">Handyman</button><button type="button" class="btn btn--line" data-pick="trade" data-val="remodeling">Remodeling</button><button type="button" class="btn btn--line" data-pick="trade" data-val="other">Something else</button></div></div><div data-step="1" hidden><h2 class="quiz__q" id="q1">A customer calls at 8pm. What happens?</h2><div class="quiz__opts" role="group" aria-labelledby="q1"><button type="button" class="btn btn--line" data-pick="quiz_after_hours" data-val="i_answer">I answer myself</button><button type="button" class="btn btn--line" data-pick="quiz_after_hours" data-val="voicemail">It goes to voicemail</button><button type="button" class="btn btn--line" data-pick="quiz_after_hours" data-val="service">An answering service</button><button type="button" class="btn btn--line" data-pick="quiz_after_hours" data-val="not_sure">Honestly, not sure</button></div></div><div data-step="2" hidden><h2 class="quiz__q" id="q2">How many calls do you miss in a normal week?</h2><div class="quiz__opts" role="group" aria-labelledby="q2"><button type="button" class="btn btn--line" data-pick="quiz_missed" data-val="1">0 to 2</button><button type="button" class="btn btn--line" data-pick="quiz_missed" data-val="4">3 to 5</button><button type="button" class="btn btn--line" data-pick="quiz_missed" data-val="8">6 to 10</button><button type="button" class="btn btn--line" data-pick="quiz_missed" data-val="12">More than 10</button><button type="button" class="btn btn--line" data-pick="quiz_missed" data-val="not_sure">No idea</button></div></div><div data-step="3" hidden><h2 class="quiz__q" id="q3">What is a typical job worth to you?</h2><div class="quiz__opts" role="group" aria-labelledby="q3"><button type="button" class="btn btn--line" data-pick="quiz_job_value" data-val="300">Under $500</button><button type="button" class="btn btn--line" data-pick="quiz_job_value" data-val="1250">$500 to $2,000</button><button type="button" class="btn btn--line" data-pick="quiz_job_value" data-val="6000">$2,000 to $10,000</button><button type="button" class="btn btn--line" data-pick="quiz_job_value" data-val="15000">More than $10,000</button></div></div>
@@ -92,19 +82,7 @@
 </section>
 </div></header>
 </main>
-<script>
-(()=>{const C={"n": 4, "step": "Question", "of": "of", "calls": "missed calls a week", "job": "a typical job", "year": "a week in calls you did not pick up, if every one had been a job", "note": "This is your own math, not a promise. Not every call is a job. The free 8pm check shows what actually happens when one rings.", "unknown": "You are not sure how many calls you miss. That is the point of the free 8pm check: on a weeknight at 8, our team calls your business line once and tells you exactly what happened.", "lang": "en"};const q=document.querySelector('[data-quiz]');if(!q)return;
-const steps=[...q.querySelectorAll('[data-step]')],bar=q.querySelector('.quiz__bar i'),lab=q.querySelector('[data-steplabel]'),back=q.querySelector('[data-back]'),res=q.querySelector('[data-result]'),f=document.getElementById('quiz-form');
-let i=0;const a={};const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
-const show=k=>{i=k;steps.forEach((s,j)=>s.hidden=j!==k);res.hidden=k<C.n;bar.style.width=(Math.min(k,C.n)/C.n*100)+'%';lab.textContent=k<C.n?C.step+' '+(k+1)+' '+C.of+' '+C.n:'';back.hidden=k===0;const h=k<C.n?steps[k].querySelector('h2'):res.querySelector('h2');if(h&&k>0){h.setAttribute('tabindex','-1');h.focus();}};
-q.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;const n=b.dataset.pick,v=b.dataset.val;a[n]=v;b.parentNode.querySelectorAll('[data-pick]').forEach(x=>x.setAttribute('aria-pressed',x===b));const inp=f.querySelector('input[name="'+n+'"]');if(inp)inp.value=v;if(i+1<C.n)show(i+1);else finish();});
-back.addEventListener('click',()=>show(Math.max(0,i-1)));
-function finish(){const out=res.querySelector('[data-out]');const m=a.quiz_missed,j=+a.quiz_job_value;
-if(m==='not_sure'||!m){out.innerHTML='<p>'+C.unknown+'</p>';f.querySelector('[name=quiz_estimate]').value='unknown';}
-else{const yr=(+m)*j;f.querySelector('[name=quiz_estimate]').value=yr;out.innerHTML='<p class="quiz__big">'+fmt(yr)+'</p><p>'+C.year+'</p><div class="quiz__nums"><span><b>'+m+'</b> '+C.calls+'</span><span><b>'+fmt(j)+'</b> '+C.job+'</span></div><p><small>'+C.note+'</small></p>';}
-show(C.n);}
-show(0);})();
-</script>
+<script type="application/json" id="quiz-cfg">{"n": 4, "step": "Question", "of": "of", "calls": "missed calls a week", "job": "a typical job", "year": "a week in calls you did not pick up, if every one had been a job", "note": "This is your own math, not a promise. Not every call is a job. The free 8pm check shows what actually happens when one rings.", "unknown": "You are not sure how many calls you miss. That is the point of the free 8pm check: on a weeknight at 8, our team calls your business line once and tells you exactly what happened.", "lang": "en"}</script>
 <footer class="ft">
  <div class="ft__in">
   <p class="ft__motto">Every dream deserves a line. <em>Proven</em> by your numbers.</p>
