@@ -45,6 +45,7 @@ async function toCrm(p, form, lines) {
   const tags = ['website', `form:${form}`];
   if (p.get('consent_txn') === 'yes') tags.push('sms-consent-transactional');
   if (p.get('consent_mkt') === 'yes') tags.push('sms-consent-marketing');
+  if (p.get('consent_ai_call') === 'yes') tags.push('ai-call-consent');
   const lang = (p.get('lang') || p.get('language') || '').toLowerCase();
   if (lang.startsWith('es')) tags.push('lang:es');
   const trade = p.get('trade');
