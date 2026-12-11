@@ -244,9 +244,15 @@
       };
       if (!('live' in form.dataset)) { show(M.title, form.dataset.ok || '', true); return; }
       if (btn) btn.disabled = true;
-      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
-        .then((r) => { if (!r.ok) throw new Error(r.status); form.reset(); show(M.sent, form.dataset.ok || '', true); })
-        .catch(() => { if (btn) btn.disabled = false; show(M.fail, M.failText, false); });
+      // two paths, so no lead depends on one filter: the site's form log, and a direct email to the owner
+      const payload = new URLSearchParams(new FormData(form)).toString();
+      const post = (url) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: payload })
+        .then((r) => { if (!r.ok) throw new Error(r.status); return true; });
+      Promise.allSettled([post('/'), post('/.netlify/functions/lead')])
+        .then((res) => {
+          if (res.some((x) => x.status === 'fulfilled')) { form.reset(); show(M.sent, form.dataset.ok || '', true); }
+          else { if (btn) btn.disabled = false; show(M.fail, M.failText, false); }
+        });
     });
     form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') setErr(e.target, ''); });
   }
