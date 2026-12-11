@@ -16,7 +16,7 @@ export default async (req) => {
   const key = Netlify.env.get('RESEND_API_KEY');
   if (!key) return new Response('Email not configured', { status: 503 });
   const to = Netlify.env.get('LEAD_TO') || 'lineandproof@gmail.com';
-  const from = Netlify.env.get('LEAD_FROM') || 'Line & Proof Leads <leads@lineandproof.com>';
+  const from = Netlify.env.get('LEAD_FROM') || 'Line & Proof Leads <leads@notify.lineandproof.com>';
 
   const lines = [];
   for (const [k, v] of p) {
