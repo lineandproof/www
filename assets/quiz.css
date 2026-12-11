@@ -10,3 +10,6 @@
 [data-step][hidden],[data-result][hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.quiz__bar i{transition:none}}
 .quiz__h1{font-size:clamp(28px,5vw,44px)}
+
+/* the quiz IS the 8pm check funnel: no phone dock on top of the answers */
+.pg-quiz{--dock-h:0px}.pg-quiz .dock{display:none}
