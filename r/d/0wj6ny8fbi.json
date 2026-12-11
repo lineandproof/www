@@ -1,0 +1,112 @@
+{
+  "lang": "en",
+  "date": "2026-12-11",
+  "biz": "McDaniel Comfort Co",
+  "trade": "A/C and heating",
+  "city": "Montgomery, TX",
+  "by": "The Line & Proof team",
+  "hook": "McDaniel's site says \"call, text, or email anytime\", but it gives no hours, no after-hours line and no online booking on the page we checked.",
+  "market": [
+    {
+      "value": "254",
+      "label": "employer establishments in Montgomery County: plumbing, heating and air-conditioning contractors (NAICS 238220)",
+      "source": "Census County Business Patterns 2023, NAICS 238220",
+      "url": "https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html",
+      "date": "2023"
+    },
+    {
+      "value": "64%",
+      "label": "of those 254 have fewer than 5 employees (163 of 254)",
+      "source": "Census County Business Patterns 2023, NAICS 238220, employment-size classes",
+      "url": "https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html",
+      "date": "2023"
+    },
+    {
+      "value": "247,541",
+      "label": "households in Montgomery County",
+      "source": "Census ACS 5-year 2024, table B25003 (Tenure)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "71.8%",
+      "label": "of Montgomery County households own their home (177,657 owner-occupied)",
+      "source": "Census ACS 5-year 2024, table B25003 (Tenure)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "20.5%",
+      "label": "of Montgomery County households speak Spanish at home (50,764 households)",
+      "source": "Census ACS 5-year 2024, table B16002 (Household Language)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "$58,940",
+      "label": "median annual wage, HVAC mechanics and installers (49-9021), Houston-Pasadena-The Woodlands metro; 7,680 employed",
+      "source": "BLS Occupational Employment and Wage Statistics (OEWS), May 2025",
+      "url": "https://data.bls.gov/timeseries/OEUM002642000000049902113",
+      "date": "May 2025"
+    }
+  ],
+  "seen": [
+    {
+      "label": "\"Anytime\" wording",
+      "value": "\"We're ready when you are: call, text, or email anytime\"",
+      "state": "ok",
+      "source": "Own website, 1 page(s) checked 2026-12-11",
+      "url": "https://mcdanielcomfortco.com/"
+    },
+    {
+      "label": "After-hours line",
+      "value": "\"Emergency repairs\" is mentioned only in a service blurb; no after-hours number or hours",
+      "state": "warn",
+      "source": "Own website, 1 page(s) checked 2026-12-11",
+      "url": "https://mcdanielcomfortco.com/"
+    },
+    {
+      "label": "Google listing hours",
+      "value": "Open 24 hours (as listed on Google)",
+      "state": "ok",
+      "source": "Google Business Profile, seen Dec 11, 2026",
+      "url": "https://www.google.com/maps/search/McDaniel%20Comfort%20Co%20Montgomery%20TX"
+    },
+    {
+      "label": "Google reviews",
+      "value": "5.0 stars from 7 reviews; owner replied to 0 of the 5 reviews that loaded (limited view)",
+      "state": "ok",
+      "source": "Google Business Profile, seen Dec 11, 2026",
+      "url": "https://www.google.com/maps/search/McDaniel%20Comfort%20Co%20Montgomery%20TX"
+    },
+    {
+      "label": "Call and text",
+      "value": "Tap-to-call and tap-to-text links for 936-727-0639",
+      "state": "ok",
+      "source": "Own website, 1 page(s) checked 2026-12-11",
+      "url": "https://mcdanielcomfortco.com/"
+    },
+    {
+      "label": "Online booking",
+      "value": "None found; contact is call, text or email only",
+      "state": "warn",
+      "source": "Own website, 1 page(s) checked 2026-12-11",
+      "url": "https://mcdanielcomfortco.com/"
+    },
+    {
+      "label": "Spanish page",
+      "value": "None found on the page checked",
+      "state": "warn",
+      "source": "Own website, 1 page(s) checked 2026-12-11",
+      "url": "https://mcdanielcomfortco.com/"
+    },
+    {
+      "label": "State license (TDLR)",
+      "value": "A/C Contractor #160379, expires 02/13/2027",
+      "state": "ok",
+      "source": "TDLR license data file (ltairref.csv), downloaded 2026-12-11",
+      "url": "https://www.tdlr.texas.gov/LicenseSearch/"
+    }
+  ],
+  "move": "Your site says \"call, text, or email anytime\". Take our free 8pm after-hours check at lineandproof.com/8pm and see what they get."
+}

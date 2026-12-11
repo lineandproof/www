@@ -1,0 +1,112 @@
+{
+  "lang": "en",
+  "date": "2026-12-11",
+  "biz": "Roadrunner Air & Heat Services LLC",
+  "trade": "A/C and heating",
+  "city": "Houston",
+  "by": "The Line & Proof team",
+  "hook": "Roadrunner's contact page lists \"24/7 Emergency Service Available\" and weekday hours of 7 AM to 7 PM, and its form says replies come \"within a few hours during business hours\".",
+  "market": [
+    {
+      "value": "193",
+      "label": "employer establishments in Fort Bend County: plumbing, heating and air-conditioning contractors (NAICS 238220)",
+      "source": "Census County Business Patterns 2023, NAICS 238220",
+      "url": "https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html",
+      "date": "2023"
+    },
+    {
+      "value": "67%",
+      "label": "of those 193 have fewer than 5 employees (130 of 193)",
+      "source": "Census County Business Patterns 2023, NAICS 238220, employment-size classes",
+      "url": "https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html",
+      "date": "2023"
+    },
+    {
+      "value": "292,713",
+      "label": "households in Fort Bend County",
+      "source": "Census ACS 5-year 2024, table B25003 (Tenure)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "77.0%",
+      "label": "of Fort Bend County households own their home (225,271 owner-occupied)",
+      "source": "Census ACS 5-year 2024, table B25003 (Tenure)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "19.4%",
+      "label": "of Fort Bend County households speak Spanish at home (56,828 households)",
+      "source": "Census ACS 5-year 2024, table B16002 (Household Language)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "$58,940",
+      "label": "median annual wage, HVAC mechanics and installers (49-9021), Houston-Pasadena-The Woodlands metro; 7,680 employed",
+      "source": "BLS Occupational Employment and Wage Statistics (OEWS), May 2025",
+      "url": "https://data.bls.gov/timeseries/OEUM002642000000049902113",
+      "date": "May 2025"
+    }
+  ],
+  "seen": [
+    {
+      "label": "Emergency service",
+      "value": "\"24/7 Emergency Service Available\" on the contact page",
+      "state": "ok",
+      "source": "Own website, 4 page(s) checked 2026-12-11",
+      "url": "https://roadrunner-airservices.com/contact"
+    },
+    {
+      "label": "Business hours",
+      "value": "Mon-Fri 7 AM-7 PM, Sat 8 AM-5 PM, Sunday emergency calls only",
+      "state": "ok",
+      "source": "Own website, 4 page(s) checked 2026-12-11",
+      "url": "https://roadrunner-airservices.com/contact"
+    },
+    {
+      "label": "Google listing hours",
+      "value": "Open 24 hours (as listed on Google)",
+      "state": "ok",
+      "source": "Google Business Profile, seen Dec 11, 2026",
+      "url": "https://www.google.com/maps/search/Roadrunner%20Air%20%26%20Heat%20Services%20LLC%20Houston%20TX"
+    },
+    {
+      "label": "Google reviews",
+      "value": "5.0 stars from 59 reviews; owner replied to 0 of the 5 reviews that loaded (limited view)",
+      "state": "ok",
+      "source": "Google Business Profile, seen Dec 11, 2026",
+      "url": "https://www.google.com/maps/search/Roadrunner%20Air%20%26%20Heat%20Services%20LLC%20Houston%20TX"
+    },
+    {
+      "label": "Contact form reply time",
+      "value": "\"We'll get back to you within a few hours during business hours\"",
+      "state": "warn",
+      "source": "Own website, 4 page(s) checked 2026-12-11",
+      "url": "https://roadrunner-airservices.com/contact"
+    },
+    {
+      "label": "Online scheduling",
+      "value": "\"Schedule Service\" online scheduler with date and time windows",
+      "state": "ok",
+      "source": "Own website, 4 page(s) checked 2026-12-11",
+      "url": "https://roadrunner-airservices.com/schedule"
+    },
+    {
+      "label": "Spanish page",
+      "value": "None found on the 4 pages checked",
+      "state": "warn",
+      "source": "Own website, 4 page(s) checked 2026-12-11",
+      "url": "https://roadrunner-airservices.com/"
+    },
+    {
+      "label": "State license (TDLR)",
+      "value": "A/C Contractor #162567, expires 04/09/2027",
+      "state": "ok",
+      "source": "TDLR license data file (ltairref.csv), downloaded 2026-12-11",
+      "url": "https://www.tdlr.texas.gov/LicenseSearch/"
+    }
+  ],
+  "move": "Your contact page lists 24/7 emergency service, and your Google listing says open 24 hours. See what a caller meets at 8 PM with our free 8pm after-hours check at lineandproof.com/8pm, about a minute."
+}

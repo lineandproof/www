@@ -40,3 +40,6 @@ h2{font-size:22px;margin:44px 0 14px;font-weight:600;letter-spacing:-.01em}
  a{color:inherit;text-decoration:none}
  .src a::after{content:" (" attr(href) ")";font-size:9pt;word-break:break-all}
 }
+
+/* long emails/URLs wrap on phones */
+#r p,#r li,#r span,#r b,#r a,#r h1,#r h2{overflow-wrap:anywhere;word-break:normal}

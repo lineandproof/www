@@ -1,0 +1,112 @@
+{
+  "lang": "en",
+  "date": "2026-12-11",
+  "biz": "Watts-Mechanical",
+  "trade": "A/C and mechanical",
+  "city": "Houston area (TDLR: Galveston County)",
+  "by": "The Line & Proof team",
+  "hook": "Watts-Mechanical's site says \"call us day or night\", and its hours widget reads 9 AM to 5 PM.",
+  "market": [
+    {
+      "value": "82",
+      "label": "employer establishments in Galveston County: plumbing, heating and air-conditioning contractors (NAICS 238220)",
+      "source": "Census County Business Patterns 2023, NAICS 238220",
+      "url": "https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html",
+      "date": "2023"
+    },
+    {
+      "value": "49%",
+      "label": "of those 82 have fewer than 5 employees (40 of 82)",
+      "source": "Census County Business Patterns 2023, NAICS 238220, employment-size classes",
+      "url": "https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html",
+      "date": "2023"
+    },
+    {
+      "value": "140,660",
+      "label": "households in Galveston County",
+      "source": "Census ACS 5-year 2024, table B25003 (Tenure)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "67.6%",
+      "label": "of Galveston County households own their home (95,138 owner-occupied)",
+      "source": "Census ACS 5-year 2024, table B25003 (Tenure)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "18.1%",
+      "label": "of Galveston County households speak Spanish at home (25,489 households)",
+      "source": "Census ACS 5-year 2024, table B16002 (Household Language)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "$58,940",
+      "label": "median annual wage, HVAC mechanics and installers (49-9021), Houston-Pasadena-The Woodlands metro; 7,680 employed",
+      "source": "BLS Occupational Employment and Wage Statistics (OEWS), May 2025",
+      "url": "https://data.bls.gov/timeseries/OEUM002642000000049902113",
+      "date": "May 2025"
+    }
+  ],
+  "seen": [
+    {
+      "label": "Day-or-night wording",
+      "value": "\"Call us day or night\"; commercial plans \"available day or night\"",
+      "state": "ok",
+      "source": "Own website, 2 page(s) checked 2026-12-11",
+      "url": "https://watts-mechanical.com/"
+    },
+    {
+      "label": "Hours listed",
+      "value": "\"Open today 09:00 am - 05:00 pm\"",
+      "state": "warn",
+      "source": "Own website, 2 page(s) checked 2026-12-11",
+      "url": "https://watts-mechanical.com/"
+    },
+    {
+      "label": "Phone",
+      "value": "(817) 223-6789 is the phone number shown",
+      "state": "ok",
+      "source": "Own website, 2 page(s) checked 2026-12-11",
+      "url": "https://watts-mechanical.com/"
+    },
+    {
+      "label": "Click-to-call",
+      "value": "The phone number is a tap-to-call link",
+      "state": "ok",
+      "source": "Own website, 2 page(s) checked 2026-12-11",
+      "url": "https://watts-mechanical.com/"
+    },
+    {
+      "label": "Quote",
+      "value": "\"Get a Free Quote\" button and a contact form",
+      "state": "ok",
+      "source": "Own website, 2 page(s) checked 2026-12-11",
+      "url": "https://watts-mechanical.com/"
+    },
+    {
+      "label": "Online booking",
+      "value": "None found",
+      "state": "warn",
+      "source": "Own website, 2 page(s) checked 2026-12-11",
+      "url": "https://watts-mechanical.com/"
+    },
+    {
+      "label": "Spanish page",
+      "value": "None found on the pages checked",
+      "state": "warn",
+      "source": "Own website, 2 page(s) checked 2026-12-11",
+      "url": "https://watts-mechanical.com/"
+    },
+    {
+      "label": "State license (TDLR)",
+      "value": "A/C Contractor #151345, expires 05/16/2027",
+      "state": "ok",
+      "source": "TDLR license data file (ltairref.csv), downloaded 2026-12-11",
+      "url": "https://www.tdlr.texas.gov/LicenseSearch/"
+    }
+  ],
+  "move": "A site that says day or night gets calls at night. Take our free 8pm after-hours check at lineandproof.com/8pm and see what a caller meets at 8 PM."
+}

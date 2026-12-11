@@ -1,0 +1,112 @@
+{
+  "lang": "en",
+  "date": "2026-12-11",
+  "biz": "Thermal Solutions AC & Heating",
+  "trade": "A/C and heating",
+  "city": "Houston",
+  "by": "The Line & Proof team",
+  "hook": "Thermal Solutions' own site lists 24-hour emergency service and a 24-hour emergency line, lists office hours of 6 AM to 8 PM, and has no Spanish page, while some of the reviews it displays are translated from Spanish.",
+  "market": [
+    {
+      "value": "1,187",
+      "label": "employer establishments in Harris County: plumbing, heating and air-conditioning contractors (NAICS 238220)",
+      "source": "Census County Business Patterns 2023, NAICS 238220",
+      "url": "https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html",
+      "date": "2023"
+    },
+    {
+      "value": "54%",
+      "label": "of those 1,187 have fewer than 5 employees (639 of 1,187)",
+      "source": "Census County Business Patterns 2023, NAICS 238220, employment-size classes",
+      "url": "https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html",
+      "date": "2023"
+    },
+    {
+      "value": "1,757,164",
+      "label": "households in Harris County",
+      "source": "Census ACS 5-year 2024, table B25003 (Tenure)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "54.7%",
+      "label": "of Harris County households own their home (961,437 owner-occupied)",
+      "source": "Census ACS 5-year 2024, table B25003 (Tenure)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "34.4%",
+      "label": "of Harris County households speak Spanish at home (603,599 households)",
+      "source": "Census ACS 5-year 2024, table B16002 (Household Language)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "$58,940",
+      "label": "median annual wage, HVAC mechanics and installers (49-9021), Houston-Pasadena-The Woodlands metro; 7,680 employed",
+      "source": "BLS Occupational Employment and Wage Statistics (OEWS), May 2025",
+      "url": "https://data.bls.gov/timeseries/OEUM002642000000049902113",
+      "date": "May 2025"
+    }
+  ],
+  "seen": [
+    {
+      "label": "After-hours wording",
+      "value": "\"24-hour emergency service\" and a 24-hour emergency line, on the home and contact pages",
+      "state": "ok",
+      "source": "Own website, 5 page(s) checked 2026-12-11",
+      "url": "https://thermalsolutionsachvac.com/contact/"
+    },
+    {
+      "label": "Hours listed",
+      "value": "Monday to Sunday, 6 AM to 8 PM; emergency line 24 hours",
+      "state": "warn",
+      "source": "Own website, 5 page(s) checked 2026-12-11",
+      "url": "https://thermalsolutionsachvac.com/contact/"
+    },
+    {
+      "label": "Google listing hours",
+      "value": "Daily 8 AM-6:30 PM (as listed on Google)",
+      "state": "warn",
+      "source": "Google Business Profile, seen Dec 11, 2026",
+      "url": "https://www.google.com/maps/search/Thermal%20Solutions%20AC%20%26%20Heating%20Houston%20TX"
+    },
+    {
+      "label": "Google reviews",
+      "value": "5.0 stars from 19 reviews; owner replied to 0 of the 5 reviews that loaded (limited view)",
+      "state": "ok",
+      "source": "Google Business Profile, seen Dec 11, 2026",
+      "url": "https://www.google.com/maps/search/Thermal%20Solutions%20AC%20%26%20Heating%20Houston%20TX"
+    },
+    {
+      "label": "Quote form",
+      "value": "\"Request a free quote\" form on the home page",
+      "state": "ok",
+      "source": "Own website, 5 page(s) checked 2026-12-11",
+      "url": "https://thermalsolutionsachvac.com/"
+    },
+    {
+      "label": "Reviews shown on site",
+      "value": "5.0 Google rating from 15 reviews, as displayed on their site; some marked \"Translated from Spanish\"",
+      "state": "ok",
+      "source": "Own website, 5 page(s) checked 2026-12-11",
+      "url": "https://thermalsolutionsachvac.com/"
+    },
+    {
+      "label": "Spanish page",
+      "value": "None found on the 5 pages checked",
+      "state": "warn",
+      "source": "Own website, 5 page(s) checked 2026-12-11",
+      "url": "https://thermalsolutionsachvac.com/"
+    },
+    {
+      "label": "State license (TDLR)",
+      "value": "A/C Contractor #163311, expires 04/27/2027",
+      "state": "ok",
+      "source": "TDLR license data file (ltairref.csv), downloaded 2026-12-11",
+      "url": "https://www.tdlr.texas.gov/LicenseSearch/"
+    }
+  ],
+  "move": "Your site lists 24-hour emergency service and some reviews on your site are in Spanish, so we'd like to show you what a caller meets after 8 PM. Take the free 8pm after-hours check at lineandproof.com/8pm, it takes about a minute."
+}

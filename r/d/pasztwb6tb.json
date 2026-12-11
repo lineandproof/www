@@ -1,0 +1,112 @@
+{
+  "lang": "en",
+  "date": "2026-12-11",
+  "biz": "Hurley HVAC LLC",
+  "trade": "A/C and heating",
+  "city": "Brazoria County, TX",
+  "by": "The Line & Proof team",
+  "hook": "Hurley HVAC's site shows a phone number and a contact form, but the page we checked gives no hours and no after-hours or emergency wording.",
+  "market": [
+    {
+      "value": "115",
+      "label": "employer establishments in Brazoria County: plumbing, heating and air-conditioning contractors (NAICS 238220)",
+      "source": "Census County Business Patterns 2023, NAICS 238220",
+      "url": "https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html",
+      "date": "2023"
+    },
+    {
+      "value": "57%",
+      "label": "of those 115 have fewer than 5 employees (66 of 115)",
+      "source": "Census County Business Patterns 2023, NAICS 238220, employment-size classes",
+      "url": "https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html",
+      "date": "2023"
+    },
+    {
+      "value": "133,898",
+      "label": "households in Brazoria County",
+      "source": "Census ACS 5-year 2024, table B25003 (Tenure)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "74.1%",
+      "label": "of Brazoria County households own their home (99,275 owner-occupied)",
+      "source": "Census ACS 5-year 2024, table B25003 (Tenure)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "22.1%",
+      "label": "of Brazoria County households speak Spanish at home (29,614 households)",
+      "source": "Census ACS 5-year 2024, table B16002 (Household Language)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "$58,940",
+      "label": "median annual wage, HVAC mechanics and installers (49-9021), Houston-Pasadena-The Woodlands metro; 7,680 employed",
+      "source": "BLS Occupational Employment and Wage Statistics (OEWS), May 2025",
+      "url": "https://data.bls.gov/timeseries/OEUM002642000000049902113",
+      "date": "May 2025"
+    }
+  ],
+  "seen": [
+    {
+      "label": "After-hours wording",
+      "value": "No 24/7, after-hours or emergency wording on the home page",
+      "state": "warn",
+      "source": "Own website, 1 page(s) checked 2026-12-11",
+      "url": "https://hurleyhvac.com/"
+    },
+    {
+      "label": "Hours listed",
+      "value": "No business hours shown",
+      "state": "warn",
+      "source": "Own website, 1 page(s) checked 2026-12-11",
+      "url": "https://hurleyhvac.com/"
+    },
+    {
+      "label": "Click-to-call",
+      "value": "979-978-7654 is a tap-to-call link",
+      "state": "ok",
+      "source": "Own website, 1 page(s) checked 2026-12-11",
+      "url": "https://hurleyhvac.com/"
+    },
+    {
+      "label": "Contact form",
+      "value": "Name, email and message form on the home page",
+      "state": "ok",
+      "source": "Own website, 1 page(s) checked 2026-12-11",
+      "url": "https://hurleyhvac.com/"
+    },
+    {
+      "label": "License on site",
+      "value": "\"TACLA165455\" shown in the footer; it matches the TDLR file",
+      "state": "ok",
+      "source": "Own website, 1 page(s) checked 2026-12-11",
+      "url": "https://hurleyhvac.com/"
+    },
+    {
+      "label": "Spanish page",
+      "value": "None found on the home page",
+      "state": "warn",
+      "source": "Own website, 1 page(s) checked 2026-12-11",
+      "url": "https://hurleyhvac.com/"
+    },
+    {
+      "label": "State license (TDLR)",
+      "value": "A/C Contractor #165455, expires 06/25/2027",
+      "state": "ok",
+      "source": "TDLR license data file (ltairref.csv), downloaded 2026-12-11",
+      "url": "https://www.tdlr.texas.gov/LicenseSearch/"
+    },
+    {
+      "label": "Homepage speed",
+      "value": "First byte 0.36 s, fully loaded 0.53 s (106 KB)",
+      "state": "ok",
+      "source": "curl timing, one request on 2026-12-11",
+      "url": "https://hurleyhvac.com/"
+    }
+  ],
+  "move": "Most breakdowns don't wait for business hours. Take our free 8pm after-hours check at lineandproof.com/8pm and see what a caller meets when the phone rings after you close."
+}

@@ -1,0 +1,112 @@
+{
+  "lang": "en",
+  "date": "2026-12-11",
+  "biz": "Green Gold Electric LLC",
+  "trade": "Electrical",
+  "city": "Houston",
+  "by": "The Line & Proof team",
+  "hook": "Green Gold sells standby generators and battery backup for power outages, but none of the 5 pages we checked lists hours or an after-hours line.",
+  "market": [
+    {
+      "value": "833",
+      "label": "employer establishments in Harris County: electrical contractors and other wiring installation contractors (NAICS 238210)",
+      "source": "Census County Business Patterns 2023, NAICS 238210",
+      "url": "https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html",
+      "date": "2023"
+    },
+    {
+      "value": "51%",
+      "label": "of those 833 have fewer than 5 employees (422 of 833)",
+      "source": "Census County Business Patterns 2023, NAICS 238210, employment-size classes",
+      "url": "https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html",
+      "date": "2023"
+    },
+    {
+      "value": "1,757,164",
+      "label": "households in Harris County",
+      "source": "Census ACS 5-year 2024, table B25003 (Tenure)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "54.7%",
+      "label": "of Harris County households own their home (961,437 owner-occupied)",
+      "source": "Census ACS 5-year 2024, table B25003 (Tenure)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "34.4%",
+      "label": "of Harris County households speak Spanish at home (603,599 households)",
+      "source": "Census ACS 5-year 2024, table B16002 (Household Language)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "$59,180",
+      "label": "median annual wage, electricians (47-2111), Houston-Pasadena-The Woodlands metro; 19,730 employed",
+      "source": "BLS Occupational Employment and Wage Statistics (OEWS), May 2025",
+      "url": "https://data.bls.gov/timeseries/OEUM002642000000047211113",
+      "date": "May 2025"
+    }
+  ],
+  "seen": [
+    {
+      "label": "After-hours wording",
+      "value": "No 24/7, after-hours or emergency-line wording on 5 pages checked",
+      "state": "warn",
+      "source": "Own website, 5 page(s) checked 2026-12-11",
+      "url": "https://greengoldelectric.com/"
+    },
+    {
+      "label": "Outage-related services",
+      "value": "Standby generator page covers backup power \"during an outage\"",
+      "state": "ok",
+      "source": "Own website, 5 page(s) checked 2026-12-11",
+      "url": "https://greengoldelectric.com/services/standby-generators/"
+    },
+    {
+      "label": "Google listing hours",
+      "value": "Mon-Fri 8 AM-5 PM; Sat 8 AM-12 PM; Sun Closed (as listed on Google)",
+      "state": "warn",
+      "source": "Google Business Profile, seen Dec 11, 2026",
+      "url": "https://www.google.com/maps/search/Green%20Gold%20Electric%20LLC%20Houston%20TX"
+    },
+    {
+      "label": "Google reviews",
+      "value": "5.0 stars from 3 reviews; owner replied to 2 of 3 reviews",
+      "state": "ok",
+      "source": "Google Business Profile, seen Dec 11, 2026",
+      "url": "https://www.google.com/maps/search/Green%20Gold%20Electric%20LLC%20Houston%20TX"
+    },
+    {
+      "label": "Contact options",
+      "value": "Phone (713) 487-5054, email info@greengoldelectric.com and an inquiry form; the form says \"Submitting does not book an appointment\"; no online booking on the 5 pages checked",
+      "state": "warn",
+      "source": "Own website, 5 page(s) checked 2026-12-11",
+      "url": "https://greengoldelectric.com/"
+    },
+    {
+      "label": "Hours listed",
+      "value": "No business hours shown on the pages checked",
+      "state": "warn",
+      "source": "Own website, 5 page(s) checked 2026-12-11",
+      "url": "https://greengoldelectric.com/"
+    },
+    {
+      "label": "Spanish page",
+      "value": "None found on the 5 pages checked",
+      "state": "warn",
+      "source": "Own website, 5 page(s) checked 2026-12-11",
+      "url": "https://greengoldelectric.com/"
+    },
+    {
+      "label": "State license (TDLR)",
+      "value": "Electrical Contractor #41131, expires 02/13/2027",
+      "state": "ok",
+      "source": "TDLR license data file (Lteecele.csv), downloaded 2026-12-11",
+      "url": "https://www.tdlr.texas.gov/LicenseSearch/"
+    }
+  ],
+  "move": "When the power is out, the person who just bought a generator or battery backup is the one calling. See what that call meets at 8 PM with our free 8pm after-hours check at lineandproof.com/8pm."
+}

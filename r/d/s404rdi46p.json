@@ -1,0 +1,112 @@
+{
+  "lang": "en",
+  "date": "2026-12-11",
+  "biz": "Louii's AC Comfort Specialist LLC",
+  "trade": "A/C and heating",
+  "city": "Houston",
+  "by": "The Line & Proof team",
+  "hook": "Louii's lists \"24/7 Rapid Response\" and online booking, but its site has no Spanish page in a county where about 34% of households speak Spanish at home.",
+  "market": [
+    {
+      "value": "1,187",
+      "label": "employer establishments in Harris County: plumbing, heating and air-conditioning contractors (NAICS 238220)",
+      "source": "Census County Business Patterns 2023, NAICS 238220",
+      "url": "https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html",
+      "date": "2023"
+    },
+    {
+      "value": "54%",
+      "label": "of those 1,187 have fewer than 5 employees (639 of 1,187)",
+      "source": "Census County Business Patterns 2023, NAICS 238220, employment-size classes",
+      "url": "https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html",
+      "date": "2023"
+    },
+    {
+      "value": "1,757,164",
+      "label": "households in Harris County",
+      "source": "Census ACS 5-year 2024, table B25003 (Tenure)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "54.7%",
+      "label": "of Harris County households own their home (961,437 owner-occupied)",
+      "source": "Census ACS 5-year 2024, table B25003 (Tenure)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "34.4%",
+      "label": "of Harris County households speak Spanish at home (603,599 households)",
+      "source": "Census ACS 5-year 2024, table B16002 (Household Language)",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "date": "2020-2024"
+    },
+    {
+      "value": "$58,940",
+      "label": "median annual wage, HVAC mechanics and installers (49-9021), Houston-Pasadena-The Woodlands metro; 7,680 employed",
+      "source": "BLS Occupational Employment and Wage Statistics (OEWS), May 2025",
+      "url": "https://data.bls.gov/timeseries/OEUM002642000000049902113",
+      "date": "May 2025"
+    }
+  ],
+  "seen": [
+    {
+      "label": "After-hours wording",
+      "value": "\"24/7 Rapid Response\" on the About page and an \"Emergency Dispatch\" tab in the site menu",
+      "state": "ok",
+      "source": "Own website, 5 page(s) checked 2026-12-11",
+      "url": "https://louiisac.com/about-us"
+    },
+    {
+      "label": "Online booking",
+      "value": "\"Book Online\" and \"Schedule AC Service\" on the home page",
+      "state": "ok",
+      "source": "Own website, 5 page(s) checked 2026-12-11",
+      "url": "https://louiisac.com/"
+    },
+    {
+      "label": "Google listing hours",
+      "value": "Open 24 hours (as listed on Google)",
+      "state": "ok",
+      "source": "Google Business Profile, seen Dec 11, 2026",
+      "url": "https://www.google.com/maps/search/Louii's%20AC%20Comfort%20Specialist%20LLC%20Houston%20TX"
+    },
+    {
+      "label": "Google reviews",
+      "value": "5.0 stars from 38 reviews; owner replied to 5 of the 5 reviews that loaded (limited view; could not load 10)",
+      "state": "ok",
+      "source": "Google Business Profile, seen Dec 11, 2026",
+      "url": "https://www.google.com/maps/search/Louii's%20AC%20Comfort%20Specialist%20LLC%20Houston%20TX"
+    },
+    {
+      "label": "Quote form",
+      "value": "\"Request My Free Estimate\" form",
+      "state": "ok",
+      "source": "Own website, 5 page(s) checked 2026-12-11",
+      "url": "https://louiisac.com/"
+    },
+    {
+      "label": "Hours listed",
+      "value": "No business hours shown on the pages checked",
+      "state": "warn",
+      "source": "Own website, 5 page(s) checked 2026-12-11",
+      "url": "https://louiisac.com/"
+    },
+    {
+      "label": "Spanish page",
+      "value": "None found on the 5 pages checked",
+      "state": "warn",
+      "source": "Own website, 5 page(s) checked 2026-12-11",
+      "url": "https://louiisac.com/"
+    },
+    {
+      "label": "State license (TDLR)",
+      "value": "A/C Contractor #153142, expires 07/07/2027",
+      "state": "ok",
+      "source": "TDLR license data file (ltairref.csv), downloaded 2026-12-11",
+      "url": "https://www.tdlr.texas.gov/LicenseSearch/"
+    }
+  ],
+  "move": "Louii's lists \"24/7 Rapid Response\", and about 34% of Harris County households speak Spanish at home. See what any caller meets at 8 PM with our free 8pm after-hours check at lineandproof.com/8pm."
+}
