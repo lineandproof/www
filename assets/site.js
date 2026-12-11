@@ -77,8 +77,9 @@
   // ---- Houston time, live ----
   const clock = $('[data-clock]');
   if (clock && window.Intl) {
-    const fmt = new Intl.DateTimeFormat(lang === 'es' ? 'es-US' : 'en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' });
-    const tick = () => { clock.textContent = 'Houston · ' + fmt.format(new Date()); };
+    const fmt = new Intl.DateTimeFormat(lang === 'es' ? 'es-US' : 'en-US', { hour: 'numeric', minute: '2-digit' });
+    const lbl = lang === 'es' ? 'Su hora' : 'Your time';
+    const tick = () => { clock.textContent = lbl + ' · ' + fmt.format(new Date()); };
     tick();
     setInterval(tick, 30000);
   }
@@ -248,5 +249,88 @@
         .catch(() => { if (btn) btn.disabled = false; show(M.fail, M.failText, false); });
     });
     form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') setErr(e.target, ''); });
+  }
+
+  // ---- hero live layer (Dec 10): demo night-shift feed, language wave, storm mode ----
+  {
+    const es = lang === 'es';
+
+    // 1. demo night-shift feed: labelled demo, times on the visitor's own clock
+    const row = $('[data-feed-row]');
+    if (row) {
+      const E = [
+        ['Roofer · Katy, TX', 'Techero · Katy, TX', 'Leak call answered in Spanish, inspection booked for 8am', 'Llamada por gotera contestada en español, inspección agendada a las 8am', 'booked', 'agendado'],
+        ['Plumber · Phoenix, AZ', 'Plomero · Phoenix, AZ', 'Missed call texted back in 41 seconds', 'Llamada perdida contestada por texto en 41 segundos', 'saved', 'salvada'],
+        ['HVAC · Atlanta, GA', 'Aire · Atlanta, GA', 'No-heat emergency sent to the on-call tech', 'Emergencia sin calefacción enviada al técnico de guardia', 'urgent', 'urgente'],
+        ['Electrician · Tampa, FL', 'Electricista · Tampa, FL', 'Quote request taken, sent to the owner to approve', 'Pedido de cotización tomado, enviado al dueño para aprobar', 'quote', 'cotización'],
+        ['Handyman · Denver, CO', 'Reparaciones · Denver, CO', 'Asked for a price. It never guesses one; it booked a visit', 'Le pidieron precio. Nunca adivina uno; agendó una visita', 'rule held', 'regla cumplida'],
+        ['Remodeler · Charlotte, NC', 'Remodelación · Charlotte, NC', '"Are you a robot?" It said yes, it is AI, and kept helping', '"¿Es un robot?" Dijo que sí, que es IA, y siguió ayudando', 'honest', 'honesto'],
+        ['Roofer · Dallas, TX', 'Techero · Dallas, TX', 'Hail damage call booked for the first slot tomorrow', 'Llamada por granizo agendada a primera hora mañana', 'booked', 'agendado'],
+        ['Pest control · Orlando, FL', 'Control de plagas · Orlando, FL', 'Answered in Portuguese, booked Saturday morning', 'Contestó en portugués, agendó el sábado en la mañana', 'booked', 'agendado'],
+        ['Plumber · Chicago, IL', 'Plomero · Chicago, IL', 'Burst pipe: owner texted the address in under a minute', 'Tubo roto: el dueño recibió la dirección por texto en menos de un minuto', 'urgent', 'urgente'],
+        ['Garage doors · Las Vegas, NV', 'Puertas de garaje · Las Vegas, NV', 'Wrong number, polite goodbye, nothing logged', 'Número equivocado, despedida amable, nada registrado', 'handled', 'resuelto'],
+        ['HVAC · Houston, TX', 'Aire · Houston, TX', 'Repeat customer recognized, booked with their usual tech', 'Cliente de siempre reconocido, agendado con su técnico', 'booked', 'agendado'],
+        ['Electrician · Seattle, WA', 'Electricista · Seattle, WA', 'Caller said STOP; texts stopped on the spot', 'El cliente escribió STOP; los textos pararon al instante', 'rule held', 'regla cumplida']
+      ];
+      const tf = new Intl.DateTimeFormat(es ? 'es-US' : 'en-US', { hour: 'numeric', minute: '2-digit' });
+      const now = new Date();
+      const base = new Date(now); base.setHours(20, 2, 0, 0);
+      if (now.getHours() >= 20 || now.getHours() < 6) { base.setTime(now.getTime() - 150 * 60000); }
+      const esc = (x) => String(x).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+      const card = (e, i) => {
+        const t = new Date(base.getTime() + i * 13 * 60000);
+        return '<li class="fcard glass"><span class="fcard__dot" aria-hidden="true"></span><span class="fcard__t">' + tf.format(t) +
+          '</span><span class="fcard__who">' + esc(e[es ? 1 : 0]) + '</span><span class="fcard__what">' + esc(e[es ? 3 : 2]) +
+          '</span><span class="fcard__tag">' + esc(e[es ? 5 : 4]) + '</span></li>';
+      };
+      const html = E.map(card).join('');
+      row.innerHTML = html + html.replace(/<li class="fcard/g, '<li aria-hidden="true" class="fcard');
+      const tr = $('[data-trades]');
+      if (tr) tr.innerHTML = tr.innerHTML + tr.innerHTML.replace(/<li>/g, '<li aria-hidden="true">');
+      const feed = $('[data-feed]');
+      const pb = $('[data-feed-pause]');
+      if (pb && feed) pb.addEventListener('click', () => {
+        const on = feed.classList.toggle('is-paused');
+        pb.setAttribute('aria-pressed', String(on));
+        pb.textContent = on ? (es ? 'Seguir' : 'Play') : (es ? 'Pausar' : 'Pause');
+      });
+    }
+
+    // 2. language wave
+    const w = $('[data-wave-word]');
+    if (w) {
+      const L = [['es', 'español'], ['vi', 'tiếng Việt'], ['pt', 'português'], ['ht', 'kreyòl'], ['zh', '中文'], ['tl', 'Tagalog'], ['ko', '한국어'], ['ar', 'العربية'], ['fr', 'français'], ['en', 'English']];
+      let i = 0;
+      setInterval(() => {
+        if (still() || document.hidden) return;
+        w.classList.add('is-out');
+        setTimeout(() => { i = (i + 1) % L.length; w.lang = L[i][0]; w.textContent = L[i][1]; w.classList.remove('is-out'); }, 280);
+      }, 2200);
+    }
+
+    // 3. storm mode: live severe-weather warnings from the National Weather Service (public API, no location asked)
+    const st = $('[data-storm]');
+    if (st && window.fetch) {
+      const ev = ['Tornado Warning', 'Severe Thunderstorm Warning', 'Flash Flood Warning', 'Winter Storm Warning', 'Ice Storm Warning', 'Blizzard Warning', 'Hurricane Warning', 'Extreme Cold Warning', 'Extreme Heat Warning'];
+      const url = 'https://api.weather.gov/alerts/active?status=actual&message_type=alert&event=' + encodeURIComponent(ev.join(','));
+      fetch(url, { headers: { Accept: 'application/geo+json' } })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          const f = d && Array.isArray(d.features) ? d.features : [];
+          if (!f.length) return;
+          const states = new Map();
+          f.forEach((x) => ((x.properties && x.properties.geocode && x.properties.geocode.UGC) || []).forEach((u) => {
+            const k = String(u).slice(0, 2); if (/^[A-Z]{2}$/.test(k)) states.set(k, (states.get(k) || 0) + 1);
+          }));
+          const top = [...states.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).map((x) => x[0]);
+          if (!top.length) return;
+          const n = f.length;
+          $('[data-storm-text]', st).textContent = es
+            ? 'Ahora mismo: ' + n + (n === 1 ? ' alerta de clima severo' : ' alertas de clima severo') + ' en ' + top.join(', ') + '. Esta noche suenan los teléfonos de techos, plomería y aire.'
+            : 'Right now: ' + n + (n === 1 ? ' severe weather warning' : ' severe weather warnings') + ' across ' + top.join(', ') + '. Roofing, plumbing and HVAC phones ring tonight.';
+          st.hidden = false;
+        })
+        .catch(() => {});
+    }
   }
 }
