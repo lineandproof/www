@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Functions for lineandproof.com: lead form and first-party visit counter",
+  "dependencies": {
+    "@netlify/blobs": "11.1.13"
+  }
+}

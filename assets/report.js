@@ -31,3 +31,6 @@ const pb=R.querySelector('[data-print]');if(pb)pb.addEventListener('click',()=>w
 document.title=(d.biz?String(d.biz).slice(0,60)+' · ':'')+(es?'Reporte nocturno':'Night Report')+' · Line & Proof';
 }
 })();
+
+/* count report opens (report id only; no cookies, no IP kept) */
+(()=>{try{let t=false;try{t=localStorage.getItem('lp_team')==='1'}catch(e){}if(t||navigator.webdriver)return;const q=new URLSearchParams(location.search);const b=JSON.stringify({p:'/r/',k:q.get('k')||'',r:'',s:q.get('utm_source')||'',m:q.get('utm_medium')||'',c:q.get('utm_campaign')||'',w:innerWidth<760?'m':'d',l:document.documentElement.lang||'',e:'report_open'});if(!(navigator.sendBeacon&&navigator.sendBeacon('/.netlify/functions/hit',new Blob([b],{type:'text/plain'}))))fetch('/.netlify/functions/hit',{method:'POST',body:b,keepalive:true});}catch(e){}})();

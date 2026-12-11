@@ -353,3 +353,34 @@
     });
   }
 }
+
+/* First-party visit counter. No cookies, no IP kept, no outside service: counts only.
+   Team devices opt out once with ?team=1 (undo with ?team=0). Automated browsers are skipped. */
+(() => {
+  try {
+    const q = new URLSearchParams(location.search);
+    const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } };
+    if (q.get('team') === '1') ls('lp_team', '1');
+    if (q.get('team') === '0') ls('lp_team', null);
+    if (ls('lp_team') === '1' || navigator.webdriver || location.pathname.startsWith('/stats')) { window.lpEvent = () => {}; return; }
+    let ref = '';
+    try { if (document.referrer) { const u = new URL(document.referrer); if (u.hostname !== location.hostname) ref = u.hostname; } } catch (e) {}
+    const base = {
+      p: location.pathname, r: ref,
+      s: q.get('utm_source') || (q.get('fbclid') ? 'facebook' : ''),
+      m: q.get('utm_medium') || '', c: q.get('utm_campaign') || '', k: q.get('k') || '',
+      w: innerWidth < 760 ? 'm' : 'd', l: document.documentElement.lang || ''
+    };
+    const send = (extra) => {
+      const b = JSON.stringify(Object.assign({}, base, extra));
+      try {
+        if (navigator.sendBeacon && navigator.sendBeacon('/.netlify/functions/hit', new Blob([b], { type: 'text/plain' }))) return;
+        fetch('/.netlify/functions/hit', { method: 'POST', body: b, keepalive: true });
+      } catch (e) {}
+    };
+    const first = !ls('lp_seen'); if (first) ls('lp_seen', '1');
+    send({ n: first ? 1 : 0 });
+    window.lpEvent = (name) => send({ e: String(name).slice(0, 40) });
+    document.addEventListener('submit', (ev) => { const f = ev.target; if (f && f.name) window.lpEvent('submit:' + f.name); }, true);
+  } catch (e) {}
+})();
