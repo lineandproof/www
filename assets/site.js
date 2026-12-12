@@ -494,3 +494,101 @@
     if (rb) rb.addEventListener('click', play);
   }
 })();
+
+/* Showcase: tabs, concept site, CRM, workflow; hero words fall */
+(() => {
+  const doc = document.documentElement;
+  const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || doc.dataset.motion === 'off';
+  for (const h of document.querySelectorAll('.ih h1')) {
+    let i = 0;
+    const wrap = (node) => {
+      for (const n of [...node.childNodes]) {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(p => {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+            const s = document.createElement('span'); s.className = 'w'; s.textContent = p;
+            s.style.transitionDelay = (0.25 + i++ * 0.09) + 's'; frag.appendChild(s);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) wrap(n);
+      }
+    };
+    wrap(h);
+    requestAnimationFrame(() => requestAnimationFrame(() => h.classList.add('fall')));
+  }
+
+  const sx = document.querySelector('[data-sx]');
+  if (!sx) return;
+  const tabs = [...sx.querySelectorAll('[data-sx-tab]')];
+  const panels = Object.fromEntries([...sx.querySelectorAll('[data-sx-panel]')].map(p => [p.dataset.sxPanel, p]));
+  let timers = [], auto = true, autoT = null, started = false;
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  const DUR = { site: 9000, crm: 10000, flow: 11000, phone: 13000 };
+
+  for (const b of sx.querySelectorAll('.cr-tl')) {
+    const cols = +b.dataset.cols;
+    for (const i of b.querySelectorAll('i')) {
+      const [a, e] = i.dataset.b.split(',').map(Number);
+      i.style.left = (a / cols * 100) + '%'; i.style.width = ((e - a) / cols * 100 - 1) + '%';
+    }
+  }
+  const reveal = (p, gap) => p.querySelectorAll('.rv').forEach((el, i) => { el.classList.remove('on'); later(() => el.classList.add('on'), 200 + i * gap); });
+  const count = (p) => p.querySelectorAll('[data-count]').forEach(el => {
+    const to = +el.dataset.count, pre = el.dataset.pre || '';
+    if (reduce()) { el.textContent = pre + to.toLocaleString('en-US'); return; }
+    const t0 = performance.now(), d = 1400;
+    const step = (t) => { const k = Math.min(1, (t - t0) / d), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      el.textContent = pre + v.toLocaleString('en-US'); if (k < 1 && !p.hidden) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+  const run = {
+    site(p) {
+      const fs = [...p.querySelectorAll('[data-type]')];
+      const rs = [...p.querySelectorAll('.cx-r')];
+      rs.forEach(r => r.classList.remove('on'));
+      if (reduce()) { rs.forEach(r => r.classList.add('on')); return; }
+      fs.forEach(f => f.textContent = '');
+      let at = 300;
+      fs.forEach(f => { const v = f.dataset.type; [...v].forEach((ch, i) => later(() => f.textContent = v.slice(0, i + 1), at + i * 110)); at += v.length * 110 + 250; });
+      rs.forEach((r, i) => later(() => r.classList.add('on'), at + 400 + i * 260));
+    },
+    crm(p) {
+      reveal(p, 120); count(p);
+      const cols = [...p.querySelectorAll('[data-crm-col] ul')];
+      const card = p.querySelector('[data-crm-live]');
+      if (!card) return;
+      cols[0].prepend(card);
+      if (reduce()) return;
+      [1, 2, 3, 4].forEach((c, k) => later(() => { cols[c].prepend(card); card.classList.remove('cr-c--in'); void card.offsetWidth; card.classList.add('cr-c--in'); }, 1800 + k * 1900));
+    },
+    flow(p) {
+      const vs = [...p.querySelectorAll('.wv')];
+      vs.forEach((v, i) => { v.classList.remove('on'); if (reduce()) v.classList.add('on'); else later(() => v.classList.add('on'), 200 + i * 450); });
+      const ns = [...p.querySelectorAll('.wf-n')], es = [...p.querySelectorAll('.wf-f')];
+      ns.forEach(n => n.classList.remove('on')); es.forEach(e => e.classList.remove('on'));
+      if (reduce()) { ns.forEach(n => n.classList.add('on')); es.forEach(e => e.classList.add('on')); return; }
+      const order = [[0], [1, 0], [2, 1], [3, 2], [4, 3], [5, 4], [6, 5], [6, 6], [7, 7], [8, 8], [9, 9]];
+      order.forEach(([n, e], k) => later(() => { if (ns[n]) ns[n].classList.add('on'); if (k && es[e]) es[e].classList.add('on'); }, 250 + k * 520));
+    },
+    phone(p) { const again = p.querySelector('[data-thread-again]'); if (again) again.click(); }
+  };
+  const show = (k, user) => {
+    clear(); clearTimeout(autoT);
+    if (user) auto = false;
+    tabs.forEach(t => { const on = t.dataset.sxTab === k; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
+      const bar = t.querySelector('.sx-tab__bar'); bar.classList.remove('run'); if (on && auto && !reduce()) { t.style.setProperty('--sx-dur', DUR[k] + 'ms'); void bar.offsetWidth; bar.classList.add('run'); } });
+    Object.entries(panels).forEach(([n, p]) => p.hidden = n !== k);
+    run[k](panels[k]);
+    if (auto && !reduce()) autoT = setTimeout(() => { const i = tabs.findIndex(t => t.dataset.sxTab === k); show(tabs[(i + 1) % tabs.length].dataset.sxTab); }, DUR[k]);
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t.dataset.sxTab, true));
+    t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); show(n.dataset.sxTab, true); } });
+  });
+  sx.addEventListener('pointerdown', (e) => { if (!e.target.closest('[data-sx-tab]')) { auto = false; clearTimeout(autoT); tabs.forEach(t => t.querySelector('.sx-tab__bar').classList.remove('run')); } });
+  const io = new IntersectionObserver((es) => { es.forEach(e => { if (e.isIntersecting && !started) { started = true; show('site'); } }); }, { threshold: 0.25 });
+  io.observe(sx);
+})();
