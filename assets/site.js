@@ -396,7 +396,30 @@
     const o = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { fn(); o.disconnect(); } }, { threshold: 0.3 });
     o.observe(el);
   };
-  for (const t of document.querySelectorAll('[data-thread]')) {
+  for (const t of document.querySelectorAll('[data-thread].ph')) {
+    const lis = [...t.querySelectorAll('.ph__list>li')];
+    let timers = [];
+    const play = () => {
+      timers.forEach(clearTimeout); timers = [];
+      lis.forEach(l => l.classList.remove('is-shown', 'is-gone'));
+      if (reduce()) { lis.forEach(l => l.classList.add('is-shown')); return; }
+      let at = 300;
+      lis.forEach(l => {
+        if (l.classList.contains('ph__ty')) {
+          timers.push(setTimeout(() => l.classList.add('is-shown'), at));
+          at += 1100;
+          timers.push(setTimeout(() => l.classList.add('is-gone'), at));
+        } else {
+          timers.push(setTimeout(() => l.classList.add('is-shown'), at));
+          at += l.classList.contains('bub--in') ? 1500 : 1300;
+        }
+      });
+    };
+    onView(t, play);
+    const again = t.querySelector('[data-thread-again]');
+    if (again) again.addEventListener('click', play);
+  }
+  for (const t of document.querySelectorAll('[data-thread]:not(.ph)')) {
     onView(t, () => t.classList.add('is-on'));
     const again = t.querySelector('[data-thread-again]');
     if (again) again.addEventListener('click', () => {
