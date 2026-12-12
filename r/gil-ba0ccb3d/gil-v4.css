@@ -469,3 +469,4 @@
 .cal li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;font-size:13px;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.04)}
 .cal b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 @media (max-width:1000px){.pv__grid--brand{grid-template-columns:minmax(0,1fr)}}
+.vault{position:absolute;left:10px;top:10px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:8px;background:rgba(233,196,106,.85);color:#1a1405}
