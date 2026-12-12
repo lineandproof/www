@@ -433,3 +433,41 @@
     }
   }
 })();
+
+// ---- the office console: reveal in sequence, count the numbers up, type the stock lookup; Replay plays it again ----
+(() => {
+  const doc = document.documentElement;
+  const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || doc.dataset.motion === 'off';
+  for (const cs of document.querySelectorAll('[data-console]')) {
+    const rvs = [...cs.querySelectorAll('.rv')];
+    rvs.forEach((el, i) => { el.style && el.classList.add('rv'); el.dataset.i = i; });
+    const counts = [...cs.querySelectorAll('[data-count]')];
+    const typer = cs.querySelector('[data-type]');
+    const play = () => {
+      cs.classList.remove('is-on');
+      void cs.offsetWidth;
+      rvs.forEach((el, i) => { el.style.transitionDelay = still() ? '0s' : (0.12 * i + 0.2) + 's'; });
+      cs.classList.add('is-on');
+      for (const el of counts) {
+        const end = +el.dataset.count;
+        if (still() || !end) { el.textContent = end; continue; }
+        const t0 = performance.now(), dur = 1100;
+        const tick = (now) => { const k = Math.min(1, (now - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+        el.textContent = '0'; requestAnimationFrame(tick);
+      }
+      if (typer) {
+        const word = typer.dataset.type || '';
+        if (still()) { typer.textContent = word; } else {
+          typer.textContent = ''; let n = 0;
+          const iv = setInterval(() => { typer.textContent = word.slice(0, ++n); if (n >= word.length) clearInterval(iv); }, 70);
+        }
+      }
+    };
+    if ('IntersectionObserver' in window) {
+      const o = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { play(); o.disconnect(); } }, { threshold: 0.25 });
+      o.observe(cs);
+    } else play();
+    const rb = cs.querySelector('[data-console-replay]');
+    if (rb) rb.addEventListener('click', play);
+  }
+})();

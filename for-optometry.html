@@ -24,8 +24,8 @@
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/bricolage-v.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=23b7281dbc">
-<script src="assets/site.js?v=23b7281dbc" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=fb301e5606">
+<script src="assets/site.js?v=fb301e5606" defer></script>
 </head>
 <body class="pg-ind pg-ind--health">
 <a class="skip" href="#main">Skip to content</a>
@@ -45,16 +45,18 @@
 </header>
 <main id="main" tabindex="-1">
 
-<header class="ih ih--pulse">
- <svg class="mo mo--pulse" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g class="mo__ink"><path d="M0 160 H420 l20 -60 l26 120 l24 -150 l22 90 H760 l16 -30 l16 30 H1200"/></g><rect class="mo__win" x="482" y="61" width="18" height="18"/></svg>
- <div class="wrap">
+<header class="ih ih--pulse ih--scene">
+ <svg class="mo mo--pulse" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g class="mo__ink"><path d="M0 160 H420 l20 -60 l26 120 l24 -150 l22 90 H760 l16 -30 l16 30 H1200"/></g></svg>
+ <div class="wrap ih__grid"><div class="ih__copy">
   <p class="ih__k">An AI office for · Eye doctors</p>
   <p class="ih__time" aria-hidden="true">7:05 PM</p>
   <h1>Their phone rings at 7:05 PM. Who <em>answers</em>?</h1>
   <p class="lead">“I broke my glasses. Can I get an exam this week?”</p>
   <div class="acts"><a class="btn btn--ink" data-main-action href="8pm.html">Get the free 8pm check</a><a class="link" href="#leak">Run your numbers</a></div>
-  <div class="line " aria-hidden="true"><span class="line__rule"></span><span class="sq sq--lit"></span></div>
- </div>
+ </div><div class="ih__art"><svg class="scn scn--optometry" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+<path class="s-i s-w" d="M60 200 Q200 90 340 200 Q200 310 60 200 Z"/><circle class="s-i" cx="200" cy="200" r="46"/><rect class="s-l" x="190" y="190" width="20" height="20"/>
+<g class="a-blink"><path class="s-lid" d="M60 200 Q200 90 340 200 Q200 110 60 200 Z"/></g></svg></div></div>
+ <div class="wrap"><div class="line " aria-hidden="true"><span class="line__rule"></span><span class="sq sq--lit"></span></div></div>
 </header>
 
 <section class="sec" aria-labelledby="h-thr"><div class="wrap"><div class="split">
@@ -67,7 +69,7 @@
  <div class="thr__head"><span class="thr__dot" aria-hidden="true"></span><span>Your business line · 7:05 PM</span><span class="badge badge--demo">Demo</span></div>
  <ol class="thr__list">
   <li class="bub bub--in">I broke my glasses. Can I get an exam this week?</li>
-  <li class="bub bub--out">Hi! This is the business's AI assistant. I can help. Can you tell me insurance, last exam, and contacts or glasses?</li>
+  <li class="bub bub--out">Hi! This is the business's AI assistant. I can help with that. Quick questions so I book you right: insurance, last exam, and contacts or glasses.</li>
   <li class="bub bub--in">Sure, here you go.</li>
   <li class="bub bub--out">You're set: the exam, with insurance checked ahead. I've texted the owner the details. You'll get a reminder before.</li>
   <li class="thr__sys">Owner's phone: <b>New job · Eye doctors</b></li>
@@ -82,11 +84,13 @@
 </div></section>
 
 <section class="sec" aria-labelledby="h-brd"><div class="wrap">
- <h2 id="h-brd">Every job lands on one <em>board</em>.</h2>
- <p class="lead">You see what came in overnight, what is booked, and who still needs a reminder. In your accounts, in your name.</p>
- <div class="brd" data-board>
- <div class="brd__bar"><span>Your pipeline · Eye doctors</span><span class="badge badge--demo">Demo</span><button class="brd__pause" type="button" data-board-pause aria-pressed="false">Pause</button></div>
- <div class="brd__cols"><div class="brd__col"><p class="brd__h"><span>New</span></p><ul class="brd__list" data-board-col><li class="crd crd--live" data-board-card><span class="crd__t">Exam · broken glasses</span><span class="crd__m">7:05 PM · from the AI office</span></li></ul></div><div class="brd__col"><p class="brd__h"><span>Booked</span></p><ul class="brd__list" data-board-col><li class="crd"><span class="crd__t">Contacts fit · Thu</span><span class="crd__m">Demo card</span></li></ul></div><div class="brd__col"><p class="brd__h"><span>Reminded</span></p><ul class="brd__list" data-board-col><li class="crd"><span class="crd__t">Reminder sent · pick-up</span><span class="crd__m">Demo card</span></li></ul></div><div class="brd__col"><p class="brd__h"><span>Done</span></p><ul class="brd__list" data-board-col><li class="crd"><span class="crd__t">Picked up · review asked</span><span class="crd__m">Demo card</span></li></ul></div></div>
+ <h2 id="h-brd">Your office, the morning <em>after</em>.</h2>
+ <p class="lead">What came in overnight, what is booked, and what is next, on one screen built for how your business runs. In your accounts, in your name.</p>
+ <div class="cs glass" data-console>
+ <div class="cs__bar"><span class="cs__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cs__ttl">Schedule · Eye doctors</span><span class="badge badge--demo">Demo</span><button class="cs__replay" type="button" data-console-replay>Replay</button></div>
+ <div class="cs__stats"><div class="cs__stat"><span class="cs__n" data-count="6">6</span><span class="cs__k">New patients this week</span></div><div class="cs__stat"><span class="cs__n" data-count="92">92</span><span class="cs__k">% confirmed</span></div><div class="cs__stat"><span class="cs__n" data-count="1">1</span><span class="cs__k">No-shows</span></div></div>
+ <div class="cs__body"><div class="sch"><div class="sch__row sch__head"><span class="sch__rn"></span><div class="sch__lane sch__hours"><span class="sch__h">8:00</span><span class="sch__h">9:00</span><span class="sch__h">10:00</span><span class="sch__h">11:00</span></div></div><div class="sch__row"><span class="sch__rn">Chair 1</span><div class="sch__lane"><span class="sch__b sch__b--hot rv sch__c0 sch__s1">Exam · broken glasses</span><span class="sch__b sch__b-- rv sch__c2 sch__s2">Picked up · review asked</span></div></div><div class="sch__row"><span class="sch__rn">Chair 2</span><div class="sch__lane"><span class="sch__b sch__b-- rv sch__c1 sch__s2">Contacts fit · Thu</span></div></div><div class="sch__row"><span class="sch__rn">Room 3</span><div class="sch__lane"><span class="sch__b sch__b-- rv sch__c0 sch__s1">Reminder sent · pick-up</span><span class="sch__b sch__b--dim rv sch__c2 sch__s1">Open · waitlist offered</span></div></div></div>
+<p class="cs__note rv">Emergency slot held at 8:00 from last night's call. Recall list: 14 due this month.</p></div>
 </div>
 </div></section>
 
