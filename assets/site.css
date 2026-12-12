@@ -1126,3 +1126,11 @@ html[data-motion=off] .sx .cc-hero__img img{opacity:1!important;transform:none!i
  .cc-row{grid-template-columns:1fr}.cc-l h4{font-size:26px}.cc-tag{font-size:10px;padding:4px 8px}
 }
 @media (max-width:699px){.cc-c{grid-row:auto}.cc-hero__img{aspect-ratio:1/1}}
+.cc-hero__img .cc-3d{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .5s}
+.cc-hero__img.is-3d .cc-3d{opacity:1}
+.cc-hero__img.is-3d>img{opacity:0!important}
+.cc-hero__img .cc-tag{pointer-events:none;z-index:2}
+.cc-drag{position:absolute;right:12px;bottom:10px;font-size:11px;color:var(--cm);display:none;z-index:2;pointer-events:none}
+.cc-hero__img.is-3d .cc-drag{display:block}
+.cc-hero__ctl button{font:inherit;cursor:pointer;color:var(--ck)}
+.cc-hero__ctl button:not(.cc-pill){display:grid;place-items:center;inline-size:30px;block-size:30px;border-radius:50%;border:1px solid #e4e2de;background:#fff;font-size:15px}

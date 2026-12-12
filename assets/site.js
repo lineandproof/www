@@ -563,7 +563,23 @@
         p.querySelectorAll('.cc-bar i').forEach((b, i) => { b.style.height = '0'; later(() => b.style.height = (b.dataset.h * 0.78) + '%', 600 + i * 150); });
         const q = p.querySelector('.cc-ask [data-type]'), ans = p.querySelector('.cc-ans');
         if (q && !reduce()) { const v = q.dataset.type; q.textContent = ''; ans.classList.remove('on'); [...v].forEach((ch, i) => later(() => q.textContent = v.slice(0, i + 1), 900 + i * 45)); later(() => ans.classList.add('on'), 1200 + v.length * 45); }
-        if (!hero.dataset.tiltOn) { hero.dataset.tiltOn = 1;
+        if (hero.dataset.spin && !hero.dataset.mounted) {
+          hero.dataset.mounted = 1;
+          const n = +hero.dataset.spinN, base = hero.dataset.spin, frames = [];
+          const cv = document.createElement('canvas'); cv.className = 'cc-3d'; cv.width = 400; cv.height = 400; hero.appendChild(cv);
+          const g = cv.getContext('2d');
+          let f = 0, loaded = 0, playing = !reduce(), zoom = 1, last = 0, drag = null;
+          const draw = () => { const im = frames[Math.round(f) % n]; if (!im || !im.complete) return; g.clearRect(0, 0, 400, 400); const s = 400 * zoom, o = (400 - s) / 2; g.drawImage(im, o, o, s, s); };
+          for (let i = 0; i < n; i++) { const im = new Image(); im.decoding = 'async'; im.src = base + String(i).padStart(2, '0') + '.webp'; im.onload = () => { if (++loaded === n) { hero.classList.add('is-3d'); draw(); } }; frames.push(im); }
+          const tick = (t) => { requestAnimationFrame(tick); if (p.hidden || !playing || loaded < n) return; if (t - last > 70) { f = (f + 1) % n; last = t; draw(); } };
+          requestAnimationFrame(tick);
+          cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, f }; playing = false; cv.setPointerCapture(e.pointerId); });
+          cv.addEventListener('pointermove', e => { if (!drag) return; f = ((drag.f - (e.clientX - drag.x) / 12) % n + n) % n; draw(); });
+          cv.addEventListener('pointerup', () => { drag = null; });
+          p.querySelectorAll('[data-spin-zoom]').forEach(b => b.addEventListener('click', () => { zoom = Math.min(1.4, Math.max(0.8, zoom + 0.1 * b.dataset.spinZoom)); draw(); }));
+          const rs = p.querySelector('[data-spin-reset]'); if (rs) rs.addEventListener('click', () => { zoom = 1; f = 0; playing = !reduce(); draw(); });
+        }
+        if (!hero.dataset.tiltOn && !hero.dataset.spin) { hero.dataset.tiltOn = 1;
           hero.addEventListener('pointermove', e => { if (reduce()) return; const r = hero.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; hero.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`; });
           hero.addEventListener('pointerleave', () => hero.style.transform = ''); }
         return;
