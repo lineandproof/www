@@ -557,6 +557,17 @@
     },
     crm(p) {
       reveal(p, 120); count(p);
+      const hero = p.querySelector('.cc-hero__img');
+      if (hero) {
+        hero.classList.remove('on'); later(() => hero.classList.add('on'), 250);
+        p.querySelectorAll('.cc-bar i').forEach((b, i) => { b.style.height = '0'; later(() => b.style.height = (b.dataset.h * 0.78) + '%', 600 + i * 150); });
+        const q = p.querySelector('.cc-ask [data-type]'), ans = p.querySelector('.cc-ans');
+        if (q && !reduce()) { const v = q.dataset.type; q.textContent = ''; ans.classList.remove('on'); [...v].forEach((ch, i) => later(() => q.textContent = v.slice(0, i + 1), 900 + i * 45)); later(() => ans.classList.add('on'), 1200 + v.length * 45); }
+        if (!hero.dataset.tiltOn) { hero.dataset.tiltOn = 1;
+          hero.addEventListener('pointermove', e => { if (reduce()) return; const r = hero.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; hero.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`; });
+          hero.addEventListener('pointerleave', () => hero.style.transform = ''); }
+        return;
+      }
       const cols = [...p.querySelectorAll('[data-crm-col] ul')];
       const card = p.querySelector('[data-crm-live]');
       if (!card) return;
