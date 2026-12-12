@@ -1134,3 +1134,6 @@ html[data-motion=off] .sx .cc-hero__img img{opacity:1!important;transform:none!i
 .cc-hero__img.is-3d .cc-drag{display:block}
 .cc-hero__ctl button{font:inherit;cursor:pointer;color:var(--ck)}
 .cc-hero__ctl button:not(.cc-pill){display:grid;place-items:center;inline-size:30px;block-size:30px;border-radius:50%;border:1px solid #e4e2de;background:#fff;font-size:15px}
+.cx--pest{--cb:#8BD46E;--cbg:#0e1410;background:radial-gradient(120% 80% at 85% 0,#16301b 0,var(--cbg) 55%)}
+.cx--pest .cx-logo i{color:#0b120c}
+.cc-bar--hot i{background:var(--ca)!important}
