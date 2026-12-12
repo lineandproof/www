@@ -386,3 +386,50 @@
     document.addEventListener('submit', (ev) => { const f = ev.target; if (f && f.name) window.lpEvent('submit:' + f.name); }, true);
   } catch (e) {}
 })();
+
+// ---- industry pages (Dec 11): thread plays once in view (replay button), flow draws, board card walks the columns (pause button) ----
+(() => {
+  const doc = document.documentElement;
+  const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || doc.dataset.motion === 'off';
+  const onView = (el, fn) => {
+    if (!('IntersectionObserver' in window)) { fn(); return; }
+    const o = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { fn(); o.disconnect(); } }, { threshold: 0.3 });
+    o.observe(el);
+  };
+  for (const t of document.querySelectorAll('[data-thread]')) {
+    onView(t, () => t.classList.add('is-on'));
+    const again = t.querySelector('[data-thread-again]');
+    if (again) again.addEventListener('click', () => {
+      t.classList.remove('is-on'); void t.offsetWidth;
+      requestAnimationFrame(() => t.classList.add('is-on'));
+    });
+  }
+  for (const f of document.querySelectorAll('[data-flow]')) onView(f, () => f.classList.add('is-on'));
+  const b = document.querySelector('[data-board]');
+  if (b) {
+    const cols = [...b.querySelectorAll('[data-board-col]')];
+    const card = b.querySelector('[data-board-card]');
+    const btn = b.querySelector('[data-board-pause]');
+    const es = doc.lang === 'es';
+    let i = 0, timer = null, paused = false;
+    const step = () => {
+      i = (i + 1) % cols.length;
+      cols[i].prepend(card);
+      card.classList.remove('crd--in'); void card.offsetWidth; card.classList.add('crd--in');
+    };
+    const start = () => { if (!timer && !paused && !reduce()) timer = setInterval(step, 2200); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    if (btn) {
+      if (reduce()) { paused = true; btn.setAttribute('aria-pressed', 'true'); btn.textContent = es ? 'Reproducir' : 'Play'; }
+      btn.addEventListener('click', () => {
+        paused = !paused;
+        btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        btn.textContent = paused ? (es ? 'Reproducir' : 'Play') : (es ? 'Pausar' : 'Pause');
+        if (paused) stop(); else { if (reduce()) { step(); } else start(); }
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es2) => { for (const e of es2) { if (e.isIntersecting) start(); else stop(); } }, { threshold: 0.2 }).observe(b);
+    }
+  }
+})();
