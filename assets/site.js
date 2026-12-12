@@ -272,6 +272,8 @@
         ['Handyman · Denver, CO', 'Reparaciones · Denver, CO', 'Asked for a price. It never guesses one; it booked a visit', 'Le pidieron precio. Nunca adivina uno; agendó una visita', 'rule held', 'regla cumplida'],
         ['Remodeler · Charlotte, NC', 'Remodelación · Charlotte, NC', '"Are you a robot?" It said yes, it is AI, and kept helping', '"¿Es un robot?" Dijo que sí, que es IA, y siguió ayudando', 'honest', 'honesto'],
         ['Roofer · Dallas, TX', 'Techero · Dallas, TX', 'Hail damage call booked for the first slot tomorrow', 'Llamada por granizo agendada a primera hora mañana', 'booked', 'agendado'],
+        ['Dental office · Houston, TX', 'Dentista · Houston, TX', 'Toothache call at 9pm: booked the first opening tomorrow', 'Llamada por dolor de muela a las 9pm: agendó la primera cita de mañana', 'booked', 'agendado'],
+        ['Gym · Miami, FL', 'Gimnasio · Miami, FL', 'Membership question answered in Spanish, tour booked', 'Pregunta de membresía contestada en español, visita agendada', 'booked', 'agendado'],
         ['Pest control · Orlando, FL', 'Control de plagas · Orlando, FL', 'Answered in Portuguese, booked Saturday morning', 'Contestó en portugués, agendó el sábado en la mañana', 'booked', 'agendado'],
         ['Plumber · Chicago, IL', 'Plomero · Chicago, IL', 'Burst pipe: owner texted the address in under a minute', 'Tubo roto: el dueño recibió la dirección por texto en menos de un minuto', 'urgent', 'urgente'],
         ['Garage doors · Las Vegas, NV', 'Puertas de garaje · Las Vegas, NV', 'Wrong number, polite goodbye, nothing logged', 'Número equivocado, despedida amable, nada registrado', 'handled', 'resuelto'],

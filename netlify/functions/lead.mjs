@@ -4,7 +4,7 @@
 //    opportunity in pipeline "L&P Owners", stage "New lead". Consent boxes become tags, so
 //    texts only ever go to people who ticked a box.
 // Nothing is stored here. The email path decides success; the CRM path is logged, never fatal.
-const FORMS = new Set(['8pm-check', 'build-application', 'consult']);
+const FORMS = new Set(['8pm-check', 'build-application', 'consult', 'ai-audit']);
 const SKIP = new Set(['form-name', 'bot-field']);
 const MAX_BODY = 20000;
 const HL = 'https://services.leadconnectorhq.com';
