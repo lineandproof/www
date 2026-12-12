@@ -1150,5 +1150,4 @@ html[data-motion=off] .sx .cc-hero__img img{opacity:1!important;transform:none!i
 @media (max-width:899px){.wb{grid-template-columns:1fr 1fr}}
 @media (max-width:599px){.wb{grid-template-columns:1fr}}
 .wb__i--site .wb__img img{object-position:left top}
-.wb__i--app .wb__img,.wb__i--office .wb__img{background:radial-gradient(70% 90% at 50% 100%,#24262c,#121316)}
-.wb__i--app .wb__img img{object-fit:contain;object-position:center 14px;width:100%;height:auto;max-height:none;border-radius:18px;transform:scale(.62);transform-origin:top center;box-shadow:0 0 0 5px #1d1e22}
+.wb__i--flow .wb__img{background:#0b0c0e}.wb__i--flow .wb__img img{object-fit:contain;object-position:center}
