@@ -489,3 +489,4 @@
 .tier.pop li::before{background:var(--gold)}
 .tier .btn{align-self:flex-start}
 @media (max-width:1000px){.tiers__grid{grid-template-columns:minmax(0,1fr)}.tier.pop{transform:none}}
+.slots button small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:800}

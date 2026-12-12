@@ -116,18 +116,22 @@
 
   // Booking demo
   const days = d.querySelector('[data-days]'), slots = d.querySelector('[data-slots]'), note = d.querySelector('[data-booked]');
-  const times = ['5:00 AM', '6:00 AM', '7:00 AM', '5:30 PM', '6:30 PM', '7:30 PM'];
-  let pD = 0, pT = 1;
+  // Gil's real hours (call, Dec 12): weekdays 6:00 to 9:30 PM; Sat and Sun 6 to 11 AM and 3 to 9 PM. After 9 PM is a late session.
+  const WK = ['6:00 PM', '7:00 PM', '8:00 PM', '9:00 PM'], WE = ['6:00 AM', '7:00 AM', '8:00 AM', '9:00 AM', '10:00 AM', '3:00 PM', '4:00 PM', '5:00 PM', '6:00 PM', '7:00 PM', '8:00 PM'];
+  let times = WK;
+  let pD = 0, pT = 0;
   const base = new Date(); base.setDate(base.getDate() + 1);
-  const dates = []; for (let i = 0; dates.length < 6; i++) { const x = new Date(base); x.setDate(base.getDate() + i); if (x.getDay() !== 0) dates.push(x); }
+  const dates = []; for (let i = 0; dates.length < 6; i++) { const x = new Date(base); x.setDate(base.getDate() + i); dates.push(x); }
   const loc = () => lang === 'es' ? 'es-US' : 'en-US';
   function renderDays() { days.innerHTML = dates.map((x, i) => `<button type="button" aria-pressed="${i === pD}" data-i="${i}"><small>${x.toLocaleDateString(loc(), { weekday: 'short' })}</small>${x.getDate()}</button>`).join(''); }
-  function renderSlots() { slots.innerHTML = times.map((t, i) => { const off = (i + pD) % 4 === 0; return `<button type="button" aria-pressed="${i === pT && !off}" data-i="${i}" ${off ? 'disabled' : ''}>${t}</button>`; }).join(''); }
+  function renderSlots() { const wd = dates[pD].getDay(); times = (wd === 0 || wd === 6) ? WE : WK; if (pT >= times.length) pT = 0;
+    slots.innerHTML = times.map((t, i) => { const off = (i * 3 + pD) % 5 === 0 && i !== pT; const late = t === '9:00 PM'; return `<button type="button" aria-pressed="${i === pT && !off}" data-i="${i}" ${off ? 'disabled' : ''}>${t}${late ? `<small>${T('late', 'tarde')}</small>` : ''}</button>`; }).join(''); }
   days.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pD = +b.dataset.i; renderDays(); renderSlots(); });
   slots.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; pT = +b.dataset.i; renderSlots(); });
   d.querySelector('[data-confirm]').addEventListener('click', () => {
     const x = dates[pD].toLocaleDateString(loc(), { weekday: 'long', month: 'short', day: 'numeric' });
-    note.textContent = T(`Held: ${x}, ${times[pT]}. Gil texts you tonight. (Demo, nothing booked.)`, `Apartado: ${x}, ${times[pT]}. Gil te escribe esta noche. (Demo, no se reservó nada.)`);
+    const lateNote = times[pT] === '9:00 PM' ? T(' Late session, +$15.', ' Sesión tarde, +$15.') : '';
+    note.textContent = T(`Held: ${x}, ${times[pT]}. $25 intro.${lateNote} Gil texts you tonight. (Demo, nothing booked.)`, `Apartado: ${x}, ${times[pT]}. Sesión de inicio $25.${lateNote} Gil te escribe esta noche. (Demo, no se reservó nada.)`);
   });
 
   if (lang === 'es') setLang('es'); else { calcOrm(); calcReady(); calcTen(); renderDays(); renderSlots(); }
