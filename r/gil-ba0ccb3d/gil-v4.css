@@ -470,3 +470,4 @@
 .cal b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 @media (max-width:1000px){.pv__grid--brand{grid-template-columns:minmax(0,1fr)}}
 .vault{position:absolute;left:10px;top:10px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:8px;background:rgba(233,196,106,.85);color:#1a1405}
+.booklede{color:#d3d7e5;max-width:44ch;margin-top:16px}
