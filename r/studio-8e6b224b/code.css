@@ -1,0 +1,26 @@
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0d0c0b;color:#d8d2c4;overflow:hidden;font:21px/1.5 "Cascadia Code","JetBrains Mono",Consolas,monospace}
+.win{display:flex;flex-direction:column;height:100%}
+.tabs{display:flex;background:#141210;border-bottom:1px solid #26221d;height:40px}
+.tab{padding:0 20px;display:flex;align-items:center;gap:8px;color:#7d7568;border-right:1px solid #26221d;font-size:14px}
+.tab.on{background:#0d0c0b;color:#f1e7cf;box-shadow:inset 0 2px 0 #e0b443}
+.tab i{width:8px;height:8px;border-radius:50%;background:#e0b443;display:inline-block}
+.tab.css i{background:#5fb3d9}.tab.js i{background:#e8d44d}
+.crumbs{padding:6px 22px;color:#6c655a;font-size:13px;border-bottom:1px solid #1b1916}
+.ed{flex:1;display:flex;overflow:hidden;position:relative}
+.gut{width:64px;text-align:right;padding:14px 14px 0 0;color:#4a443b;white-space:pre;font-size:inherit;line-height:1.55}
+.gut .cur{color:#c9b98f}
+.src{flex:1;padding:14px 20px 0;white-space:pre;font-size:inherit;line-height:1.55;font-family:inherit;overflow:hidden}
+.ln.cl{background:rgba(224,180,67,.06)}
+.caret{display:inline-block;width:2px;height:1.2em;background:#f1c75b;vertical-align:-.2em;margin-left:1px;animation:b 1.05s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.status{height:26px;display:flex;gap:26px;align-items:center;padding:0 16px;background:#1a1712;color:#9d9483;font-size:12px}
+#mode{color:#e0b443}
+.t{color:#e06c5a}.a{color:#e0b443}.s{color:#9ccf7a}.c{color:#5d574d;font-style:italic}.k{color:#c792ea}.n{color:#f09a5a}.p{color:#5fb3d9}.f{color:#82aaff}
+.start{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.6)}
+.start .card{background:#16130f;border:1px solid #3a3226;padding:28px 34px;max-width:560px;border-radius:10px;font-family:system-ui,sans-serif;line-height:1.6}
+.start b{color:#e0b443;font-size:20px}.start p{margin-top:10px}.start .s{color:#7d7568;font-size:13px}
+kbd{border:1px solid #4a4134;border-radius:4px;padding:1px 6px;background:#221d17}
+.gone{display:none}
+.ln{min-height:1.55em}
