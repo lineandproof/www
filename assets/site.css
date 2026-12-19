@@ -1182,3 +1182,5 @@ html[data-motion=off] .sx .cc-hero__img img{opacity:1!important;transform:none!i
 .consent-box{border:1px solid var(--edge);border-radius:10px;padding:var(--sp-3);margin-block:var(--sp-3);display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start}
 .consent-box .box{width:20px;height:20px;border:2px solid var(--text);border-radius:3px;margin-top:3px}
 .bl__range{max-width:100%;overflow-wrap:anywhere}
+/* inner page header: keep it clear of the phone-thread .ph rules (fixes hero hidden under the fixed header) */
+header.ph{max-width:none;padding:calc(var(--hdr-h) + clamp(48px,10svh,120px)) 0 clamp(48px,8svh,96px);background:none;border:0;border-block-end:1px solid var(--rule);border-radius:0;box-shadow:none}
