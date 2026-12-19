@@ -1184,3 +1184,4 @@ html[data-motion=off] .sx .cc-hero__img img{opacity:1!important;transform:none!i
 .bl__range{max-width:100%;overflow-wrap:anywhere}
 /* inner page header: keep it clear of the phone-thread .ph rules (fixes hero hidden under the fixed header) */
 header.ph{max-width:none;padding:calc(var(--hdr-h) + clamp(48px,10svh,120px)) 0 clamp(48px,8svh,96px);background:none;border:0;border-block-end:1px solid var(--rule);border-radius:0;box-shadow:none}
+header.ph.ph--plain{padding-block:calc(var(--hdr-h) + clamp(40px,8svh,96px)) clamp(32px,5svh,56px);background:radial-gradient(80% 120% at 85% 0%,rgba(27,53,80,.45),rgba(11,23,34,0) 60%),var(--bg)}
