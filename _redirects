@@ -1,2 +1,26 @@
+# Booking calendar (HighLevel)
 /talk https://api.leadconnectorhq.com/widget/bookings/talk-with-sebastian 302
 /es/talk https://api.leadconnectorhq.com/widget/bookings/talk-with-sebastian 302
+
+# The free Leak Audit (Perspective quiz). 302 so the target can change without browser caching.
+/audit        https://perspectivefunnel.co/6b25f89ac47275da2beb7656/6b25f89dc9ccc87d3e10449a/ 302!
+/test         https://perspectivefunnel.co/6b25f89ac47275da2beb7656/6b25f89dc9ccc87d3e10449a/ 302!
+/leak-audit   https://perspectivefunnel.co/6b25f89ac47275da2beb7656/6b25f89dc9ccc87d3e10449a/ 302!
+/auditoria    https://perspectivefunnel.co/6b25f89ac47275da2beb7656/6b25ff11c9ccc87d3e10497d/ 302!
+/prueba       https://perspectivefunnel.co/6b25f89ac47275da2beb7656/6b25ff11c9ccc87d3e10497d/ 302!
+/es/audit     https://perspectivefunnel.co/6b25f89ac47275da2beb7656/6b25ff11c9ccc87d3e10497d/ 302!
+/es/auditoria https://perspectivefunnel.co/6b25f89ac47275da2beb7656/6b25ff11c9ccc87d3e10497d/ 302!
+
+# Retired offer pages (8pm check, 60-second check) now point to the Leak Audit
+/8pm          /audit      301!
+/8pm.html     /audit      301!
+/quiz         /audit      301!
+/quiz.html    /audit      301!
+/es/8pm       /auditoria  301!
+/es/8pm.html  /auditoria  301!
+/es/quiz      /auditoria  301!
+/es/quiz.html /auditoria  301!
+
+# Short legal URLs (used in ad accounts)
+/privacy        /privacy-policy     301
+/es/privacidad  /es/privacy-policy  301
