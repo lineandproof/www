@@ -332,7 +332,7 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
 .tr{font-size:15px;color:var(--text-2);margin-block-start:6px;max-width:44ch}
 .hl-slot{display:none}
 
-/* steps (8pm page) */
+/* steps */
 .steps{display:grid;gap:var(--sp-4);margin-block-start:var(--sp-5);counter-reset:s}
 @media (min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .steps li{counter-increment:s;border-block-start:var(--line-w) solid var(--text);padding-block-start:var(--sp-3)}
